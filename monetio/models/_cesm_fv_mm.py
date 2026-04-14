@@ -221,6 +221,9 @@ def _calc_pressure(dset):
         warnings.warn("P0 not in netcdf keys, assuming 100_000 Pa")
         p0 = 100_000
     else:
+        #fix when p0 gets assigned a time dimension similar to hyam and hybm below - Shawn Honomichl, 9 April, 2026
+        if "time" in dset["P0"].dims:
+            dset["P0"] = dset["P0"].isel(time=0)
         p0 = dset["P0"].values
 
     # need to specify the time dimension because it is created
@@ -275,6 +278,9 @@ def _calc_pressure_i(dset):
         warnings.warn("P0 not in netcdf keys, assuming 100_000 Pa")
         p0 = 100_000
     else:
+        #fix when p0 gets assigned a time dimension similar to hyai and hybi below - Shawn Honomichl, 9 April, 2026
+        if "time" in dset["P0"].dims:
+            dset["P0"] = dset["P0"].isel(time=0)
         p0 = dset["P0"].values
 
     # need to specify the time dimension because it is created
